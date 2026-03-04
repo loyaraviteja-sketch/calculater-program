@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+            fieldset{
+                border-radius: 40px;
+                width: 50px;
+                color:red;
+            }
+           
+        </style>
+    </head>
+    <body>
+        <fieldset>
+            <legend>Calculator Machine:</legend>
+         <form method="POST">
+    {% csrf_token %}
+    
+    <input type="number" name="fn" placeholder="First Number"><br><br>
+    <input type="number" name="sn" placeholder="Second Number"><br><br>
+    
+    <select name="operator">
+        <option value="+">Addition</option>
+        <option value="-">Subtraction</option>
+        <option value="*">Multiplication</option>
+        <option value="/">Division</option>
+    </select>
+
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<h2>Result: {{ result }}</h2>
+{% endif %}
+        </fieldset>
+    </body>
+</html>
